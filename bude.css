@@ -272,6 +272,10 @@ p { margin: 0; }
 }
 
 .formular__senden { display: grid; gap: 10px; }
-@media (min-width: 560px) { .formular__senden { grid-template-columns: 1fr 1fr; } }
 .knopf--zweit { background: transparent; color: var(--rot); box-shadow: inset 0 0 0 2px currentColor; }
 .knopf--zweit:hover { background: var(--rot); color: #fff; }
+
+.stimme--links { margin: 28px 0 0; text-align: left; border-left: 3px solid var(--rot); padding-left: 20px; }
+.stimme--links blockquote p { font-size: clamp(19px, 1.8vw, 22px); }
+.listen:has(> div:only-child) { grid-template-columns: 1fr; }
+@media (max-width: 900px) { #ueber .zwei__bild { aspect-ratio: 1 / 1; object-position: 50% 30%; } }
