@@ -147,8 +147,8 @@ p { margin: 0; }
 @media (max-width: 820px) {
   .reiter__feld { grid-template-columns: 1fr; padding-top: 28px; }
   .reiter__feld img { order: -1; aspect-ratio: 3 / 2; }
-  .reiter__leiste { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .reiter__leiste button { white-space: nowrap; padding-inline: 12px; font-size: 16px; }
+  .reiter__leiste { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .reiter__leiste button { padding: 12px 6px; font-size: 15px; text-align: center; }
 }
 
 /* Liste mit gezeichnetem roten Strich vor jedem Punkt */
@@ -279,3 +279,4 @@ p { margin: 0; }
 .stimme--links blockquote p { font-size: clamp(19px, 1.8vw, 22px); }
 .listen:has(> div:only-child) { grid-template-columns: 1fr; }
 @media (max-width: 900px) { #ueber .zwei__bild { aspect-ratio: 1 / 1; object-position: 50% 30%; } }
+.recht h1 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
