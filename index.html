@@ -265,10 +265,10 @@
       <details><summary>Was kostet mich die Betreuung?</summary><p>Gibst du alles ab, bekomme ich einen festen Anteil am Übernachtungsumsatz. Steht die Wohnung leer, zahlst du nichts. Die genauen Zahlen stehen in deinem Angebot.</p></details>
       <details><summary>Wer legt die Preise fest?</summary><p>Du. Preise und Mindestaufenthalt bleiben deine Entscheidung.</p></details>
       <details><summary>Kann ich nur die Gästekommunikation abgeben?</summary><p>Ja. Dann beantworte ich alle Nachrichten deiner Gäste. Reinigung und Wohnung bleiben bei dir.</p></details>
-      <details><summary>Wie lange binde ich mich?</summary><p><span class="luecke">Offen: Laufzeit und Kündigung mit Fabian klären.</span></p></details>
+      <details><summary>Wie lange binde ich mich?</summary><p>Es gibt keine Mindestlaufzeit. Du kannst jederzeit mit drei Monaten Vorlauf kündigen. So sind die Gäste, die schon gebucht haben, bis zum Schluss gut versorgt.</p></details>
       <details><summary>Muss ich vor Ort sein?</summary><p>Nein. Ich kümmere mich um Anreise und Check-in deiner Gäste und teile Reinigung und Handwerker für dich ein.</p></details>
       <details><summary>Was ist, wenn nachts etwas passiert?</summary><p>Echte Notfälle wie ein Wasserschaden werden sofort geregelt.</p></details>
-      <details><summary>Was passiert, wenn ein Gast etwas beschädigt?</summary><p><span class="luecke">Offen: Schäden klärt Fabian mit dem Gast und der Plattform. Mit Fabian bestätigen.</span></p></details>
+      <details><summary>Was passiert, wenn ein Gast etwas beschädigt?</summary><p>Das kläre ich mit dem Gast und der Buchungsplattform. Was dort nicht ersetzt wird, übernimmt deine eigene Versicherung als Eigentümer.</p></details>
       <details><summary>Lohnt sich ein Gespräch vor der ersten Vermietung?</summary><p>Ja. Nach der Besichtigung weißt du, ob sich die Vermietung an Gäste für deine Wohnung rechnet.</p></details>
     </div>
   </div>
@@ -287,8 +287,7 @@
       </div>
     </div>
 
-    <form class="formular" method="post" action="mailto:fabian.dierl.mgmt@gmail.com" enctype="text/plain" data-formular novalidate>
-      <p class="luecke-block">Offen: Das Formular sendet noch nicht. Der Anschluss wird vor dem Start festgelegt.</p>
+    <form class="formular" action="#anfrage" data-formular novalidate>
       <div class="formular__reihe">
         <label class="feld"><span>Ort der Wohnung</span>
           <select name="ort" data-ort>
@@ -314,13 +313,16 @@
       </label>
       <label class="feld"><span>Name</span><input name="name" autocomplete="name" required></label>
       <div class="formular__reihe">
-        <label class="feld"><span>E-Mail</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="feld"><span>E-Mail, wenn ich mailen soll</span><input name="email" type="email" autocomplete="email"></label>
         <label class="feld"><span>Telefon, wenn ich anrufen soll</span><input name="telefon" type="tel" autocomplete="tel"></label>
       </div>
       <label class="feld"><span>Nachricht, wenn du magst</span><textarea name="nachricht" rows="3"></textarea></label>
-      <p class="formular__fehler" data-fehler hidden>Bitte trag deinen Namen und eine E-Mail-Adresse mit @ ein.</p>
-      <button class="knopf knopf--breit" type="submit">Angebot anfordern</button>
-      <p class="klein">Du bekommst innerhalb von 24 Stunden eine Antwort. Mehr zu deinen Daten in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      <p class="formular__fehler" data-fehler hidden>Bitte trag deinen Namen ein.</p>
+      <div class="formular__senden">
+        <button class="knopf knopf--breit" type="submit" value="whatsapp">Per WhatsApp senden</button>
+        <button class="knopf knopf--breit knopf--zweit" type="submit" value="mail">Per E-Mail senden</button>
+      </div>
+      <p class="klein">Deine Anfrage öffnet sich fertig ausgefüllt in WhatsApp oder deinem E-Mail-Programm, du musst nur noch auf Senden tippen. Du bekommst innerhalb von 24 Stunden eine Antwort. Mehr zu deinen Daten in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
     </form>
   </div>
 </section>

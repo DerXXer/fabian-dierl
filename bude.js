@@ -36,13 +36,28 @@
   // Knöpfe in den Reitern setzen das passende Paket
   $$('[data-paket]').forEach(a => a.addEventListener('click', () => { $('[data-paket-feld]').value = a.dataset.paket; }));
 
-  // Formular: einfache Prüfung vor dem Absenden
+  // Formular: Anfrage als fertig ausgefüllte WhatsApp-Nachricht oder E-Mail an Fabian, ohne fremden Formulardienst
   const form = $('[data-formular]');
   form.addEventListener('submit', e => {
-    const name = form.name.value.trim(), mail = form.email.value.trim();
-    const ok = name && /.+@.+\..+/.test(mail);
-    $('[data-fehler]', form).hidden = ok;
-    if (!ok) { e.preventDefault(); (name ? form.email : form.name).focus(); }
+    e.preventDefault();
+    const name = form.name.value.trim();
+    $('[data-fehler]', form).hidden = !!name;
+    if (!name) { form.name.focus(); return; }
+    const z = [
+      'Hallo Fabian, ich interessiere mich für ein Angebot.',
+      'Ort der Wohnung: ' + (form.ort.value || 'noch offen'),
+      'Betten: ' + form.betten.value,
+      'Was ich abgeben möchte: ' + form.paket.value,
+      'Name: ' + name
+    ];
+    if (form.email.value.trim()) z.push('E-Mail: ' + form.email.value.trim());
+    if (form.telefon.value.trim()) z.push('Telefon: ' + form.telefon.value.trim());
+    if (form.nachricht.value.trim()) z.push('', form.nachricht.value.trim());
+    const text = encodeURIComponent(z.join('\n'));
+    const weg = e.submitter && e.submitter.value === 'mail'
+      ? 'mailto:fabian.dierl.mgmt@gmail.com?subject=' + encodeURIComponent('Anfrage Ferienwohnung') + '&body=' + text
+      : 'https://wa.me/491731006769?text=' + text;
+    window.location.href = weg;
   });
 
   // Reiter mit Pfeiltasten
